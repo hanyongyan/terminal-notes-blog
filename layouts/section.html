@@ -1,0 +1,19 @@
+{{ define "main" }}
+  <div class="shell inner-page">
+    <header class="page-heading">
+      <p class="path-line"><a href="{{ .Site.Home.RelPermalink }}">~</a> / 归档</p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    </header>
+    {{ range .RegularPages.GroupByDate "2006" }}
+      <section class="archive-year" aria-labelledby="year-{{ .Key }}">
+        <h2 id="year-{{ .Key }}">{{ .Key }}</h2>
+        <div class="post-list">
+          {{ range .Pages.ByDate.Reverse }}{{ partial "post-card.html" . }}{{ end }}
+        </div>
+      </section>
+    {{ else }}
+      <p class="muted">还没有文章。</p>
+    {{ end }}
+  </div>
+{{ end }}

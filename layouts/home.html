@@ -1,0 +1,79 @@
+{{ define "main" }}
+  {{ $posts := where .Site.RegularPages "Section" "posts" }}
+  {{ $topics := .Site.Taxonomies.categories.ByCount }}
+  <section class="hero">
+    <div class="shell hero-inner">
+      <div class="hero-copy">
+        <p class="hero-command"><span>$</span> cd {{ .Site.Params.terminalDirectory }}</p>
+        <h1>{{ .Site.Title }}<span aria-hidden="true">_</span></h1>
+        <p class="hero-description">{{ .Site.Params.description }}<br>把值得重看的东西，留在这里。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#recent">{{ partial "icon.html" "file" }} 浏览文章</a>
+          {{ with .Site.Home.OutputFormats.Get "RSS" }}
+            <a class="button" href="{{ .RelPermalink }}">{{ partial "icon.html" "rss" }} 订阅 RSS</a>
+          {{ end }}
+        </div>
+      </div>
+      <div class="terminal" aria-label="分类快捷链接">
+        <div class="terminal-bar">
+          <span class="terminal-window" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>{{ .Site.Params.terminalDirectory }}</span>
+          <span class="terminal-shell" aria-hidden="true">zsh</span>
+        </div>
+        <div class="terminal-body">
+          <p class="terminal-command"><span>❯</span> ls topics</p>
+          {{ with $topics }}
+            <ul class="terminal-topics">
+              {{ range first 3 . }}
+                <li>
+                  <a href="{{ .Page.RelPermalink }}">{{ partial "icon.html" "folder" }} {{ .Page.LinkTitle }}<span aria-hidden="true">/</span></a>
+                  <span class="terminal-count">{{ .Count }} 篇</span>
+                </li>
+              {{ end }}
+            </ul>
+          {{ else }}
+            <p class="terminal-empty">文章分类将在发布后显示。</p>
+          {{ end }}
+          <p class="terminal-cursor" aria-hidden="true"><span>❯</span><i></i></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="shell home-grid">
+    <section id="recent" aria-labelledby="recent-title">
+      <div class="section-heading">
+        <h2 id="recent-title">最新文章</h2>
+        <a class="quiet-link" href="{{ "posts/" | relURL }}">{{ partial "icon.html" "list" }} 全部归档</a>
+      </div>
+      <div class="post-list">
+        {{ range first 5 $posts.ByDate.Reverse }}
+          {{ partial "post-card.html" . }}
+        {{ else }}
+          <p class="muted">还没有文章。</p>
+        {{ end }}
+      </div>
+    </section>
+    <aside class="home-sidebar" aria-label="文章分类和标签">
+      <section class="side-card">
+        <h2>{{ partial "icon.html" "folder" }} 分类</h2>
+        <ul class="category-list">
+          {{ range $topics }}
+            <li><a href="{{ .Page.RelPermalink }}"><span>{{ .Page.LinkTitle }}</span><span class="category-count">{{ .Count }} 篇</span></a></li>
+          {{ else }}
+            <li class="muted">暂无分类</li>
+          {{ end }}
+        </ul>
+      </section>
+      <section class="side-card">
+        <h2>{{ partial "icon.html" "hash" }} 常用标签</h2>
+        <ul class="tag-list">
+          {{ range first 12 .Site.Taxonomies.tags.ByCount }}
+            <li><a href="{{ .Page.RelPermalink }}"><span aria-hidden="true">#</span>{{ .Page.LinkTitle }}</a></li>
+          {{ else }}
+            <li class="muted">暂无标签</li>
+          {{ end }}
+        </ul>
+      </section>
+    </aside>
+  </div>
+{{ end }}

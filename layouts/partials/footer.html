@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <a class="footer-brand" href="{{ .Site.Home.RelPermalink }}">{{ partial "icon.html" "prompt" }} {{ .Site.Title }}</a>
+    <div class="footer-links">
+      <span>由 Hugo 构建</span>
+      {{ with .Site.Home.OutputFormats.Get "RSS" }}
+        <a href="{{ .RelPermalink }}">{{ partial "icon.html" "rss" }} RSS</a>
+      {{ end }}
+    </div>
+  </div>
+</footer>

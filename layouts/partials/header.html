@@ -1,0 +1,26 @@
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="{{ .Site.Home.RelPermalink }}">
+      <span class="brand-mark">{{ partial "icon.html" "prompt" }}</span>
+      <span>{{ .Site.Title }}</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="{{ .Site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>首页</a>
+      <a href="{{ "posts/" | relURL }}"{{ if eq .Section "posts" }} aria-current="{{ if .IsSection }}page{{ else }}true{{ end }}"{{ end }}>归档</a>
+      <a href="{{ "tags/" | relURL }}"{{ if or (eq .Type "tags") (eq .Type "categories") }} aria-current="{{ if and (eq .Type "tags") (eq .Kind "taxonomy") }}page{{ else }}true{{ end }}"{{ end }}>标签</a>
+      <a href="{{ "about/" | relURL }}"{{ if and .IsPage (eq .RelPermalink ("about/" | relURL)) }} aria-current="page"{{ end }}>关于</a>
+    </nav>
+    <div class="header-actions">
+      <a class="search-link" href="{{ "search/" | relURL }}" aria-label="搜索文章" aria-keyshortcuts="Control+K Meta+K">
+        {{ partial "icon.html" "search" }}<span>搜索</span><kbd data-search-key hidden>Ctrl K</kbd>
+      </a>
+      {{ with .Site.Home.OutputFormats.Get "RSS" }}
+        <a class="icon-button header-rss" href="{{ .RelPermalink }}" aria-label="订阅 RSS" title="订阅 RSS">{{ partial "icon.html" "rss" }}</a>
+      {{ end }}
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="切换到浅色主题" title="切换到浅色主题" hidden>
+        <span class="when-dark">{{ partial "icon.html" "sun" }}</span>
+        <span class="when-light">{{ partial "icon.html" "moon" }}</span>
+      </button>
+    </div>
+  </div>
+</header>

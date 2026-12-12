@@ -1,0 +1,26 @@
+{{- $posts := first 30 ((where .Site.RegularPages "Section" "posts").ByDate.Reverse) -}}
+{{- $layout := "Mon, 02 Jan 2006 15:04:05 -0700" -}}
+{{- printf "<?xml version=%q encoding=%q?>" "1.0" "utf-8" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ .Site.Title | transform.XMLEscape | safeHTML }}</title>
+    <link>{{ .Site.Home.Permalink }}</link>
+    <description>{{ .Site.Params.description | transform.XMLEscape | safeHTML }}</description>
+    <language>{{ .Site.Language.Locale }}</language>
+    {{- with .OutputFormats.Get "RSS" }}
+      <atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml"/>
+    {{- end }}
+    {{- range first 1 $posts }}
+      <lastBuildDate>{{ .Date.Format $layout }}</lastBuildDate>
+    {{- end }}
+    {{- range $posts }}
+      <item>
+        <title>{{ .Title | transform.XMLEscape | safeHTML }}</title>
+        <link>{{ .Permalink }}</link>
+        <guid isPermaLink="true">{{ .Permalink }}</guid>
+        <pubDate>{{ .Date.Format $layout }}</pubDate>
+        <description>{{ .Content | transform.XMLEscape | safeHTML }}</description>
+      </item>
+    {{- end }}
+  </channel>
+</rss>

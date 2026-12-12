@@ -1,0 +1,31 @@
+{{ define "main" }}
+  <article class="shell article-page">
+    <header class="page-heading article-heading">
+      <p class="path-line"><a href="{{ .Site.Home.RelPermalink }}">~</a> / {{ if eq .Section "posts" }}<a href="{{ .CurrentSection.RelPermalink }}">归档</a> / {{ end }}{{ .LinkTitle }}</p>
+      {{ if eq .Section "posts" }}
+        <div class="article-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <span>{{ partial "icon.html" "clock" }} {{ .ReadingTime }} 分钟阅读</span>
+          {{ range .GetTerms "categories" }}<a class="post-category" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+        </div>
+      {{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    </header>
+    {{ if and (eq .Section "posts") (in .TableOfContents "<li>") }}
+      <aside class="article-toc" aria-label="文章目录">
+        <h2>{{ partial "icon.html" "list" }} 目录</h2>
+        {{ .TableOfContents }}
+      </aside>
+    {{ end }}
+    <div class="prose">{{ .Content }}</div>
+    {{ with .GetTerms "tags" }}
+      <ul class="tag-list article-tags" aria-label="文章标签">
+        {{ range . }}<li><a href="{{ .RelPermalink }}"><span aria-hidden="true">#</span>{{ .LinkTitle }}</a></li>{{ end }}
+      </ul>
+    {{ end }}
+    {{ if and (eq .Section "posts") (ne .Params.comments false) }}
+      {{ partial "comments.html" . }}
+    {{ end }}
+  </article>
+{{ end }}

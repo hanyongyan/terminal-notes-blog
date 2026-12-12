@@ -1,0 +1,12 @@
+{{- $index := slice -}}
+{{- range (where .Site.RegularPages "Section" "posts").ByDate.Reverse -}}
+  {{- $index = $index | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "date" (.Date.Format "2006-01-02")
+    "description" (.Description | default (.Summary | plainify) | strings.TrimSpace)
+    "body" (.Plain | strings.TrimSpace)
+    "tags" (.Params.tags | default (slice))
+    "categories" (.Params.categories | default (slice))) -}}
+{{- end -}}
+{{- $index | jsonify -}}

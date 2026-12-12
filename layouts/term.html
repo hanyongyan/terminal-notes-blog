@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <div class="shell inner-page">
+    <header class="page-heading">
+      <p class="path-line"><a href="{{ .Site.Home.RelPermalink }}">~</a> / <a href="{{ .Parent.RelPermalink }}">{{ cond (eq .Type "categories") "分类" "标签" }}</a> / {{ .LinkTitle }}</p>
+      <h1>{{ if eq .Type "tags" }}<span class="heading-hash">#</span>{{ end }}{{ .LinkTitle }}</h1>
+      <p>{{ len .RegularPages }} 篇文章</p>
+    </header>
+    <div class="post-list">
+      {{ range .RegularPages.ByDate.Reverse }}{{ partial "post-card.html" . }}{{ end }}
+    </div>
+  </div>
+{{ end }}

@@ -1,0 +1,15 @@
+<section class="article-comments" id="comments" aria-labelledby="comments-title">
+  <h2 id="comments-title">评论</h2>
+  {{ with .Site.Params.comments }}
+    {{ if and .repo .repoid .category .categoryid }}
+      <noscript><p>请启用 JavaScript，或前往 <a href="https://github.com/{{ .repo }}/discussions">GitHub Discussions</a> 参与讨论。</p></noscript>
+      <div class="comments-widget" data-giscus data-repo="{{ .repo }}" data-repo-id="{{ .repoid }}" data-category="{{ .category }}" data-category-id="{{ .categoryid }}">
+        <p class="muted" data-comments-status role="status">正在加载评论…</p>
+        <div class="giscus"></div>
+      </div>
+      <a class="comments-link" href="https://github.com/{{ .repo }}/discussions">在 GitHub Discussions 查看讨论</a>
+    {{ else }}
+      <p class="muted">评论区尚未启用。</p>
+    {{ end }}
+  {{ end }}
+</section>

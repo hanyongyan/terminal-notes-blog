@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <div class="shell inner-page">
+    <header class="page-heading">
+      <p class="path-line">404</p>
+      <h1>页面没有找到</h1>
+      <p>这个地址可能已经变更。</p>
+    </header>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{{ .Site.Home.RelPermalink }}">返回首页</a>
+      <a class="button" href="{{ "search/" | relURL }}">{{ partial "icon.html" "search" }} 搜索文章</a>
+    </div>
+  </div>
+{{ end }}

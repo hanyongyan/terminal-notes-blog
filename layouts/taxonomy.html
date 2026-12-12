@@ -1,0 +1,20 @@
+{{ define "main" }}
+  <div class="shell inner-page">
+    {{ $title := cond (eq .Type "categories") "分类" "标签" }}
+    <header class="page-heading">
+      <p class="path-line"><a href="{{ .Site.Home.RelPermalink }}">~</a> / {{ $title }}</p>
+      <h1>{{ $title }}</h1>
+    </header>
+    <div class="term-grid">
+      {{ range .Data.Terms.ByCount }}
+        <a class="term-card" href="{{ .Page.RelPermalink }}">
+          {{ partial "icon.html" (cond (eq $.Type "categories") "folder" "hash") }}
+          <span>{{ .Page.LinkTitle }}</span>
+          <span class="category-count">{{ .Count }} 篇</span>
+        </a>
+      {{ else }}
+        <p class="muted">暂无{{ $title }}。</p>
+      {{ end }}
+    </div>
+  </div>
+{{ end }}

@@ -1,0 +1,27 @@
+{{ $category := "" }}
+{{ range first 1 (.GetTerms "categories") }}{{ $category = .LinkTitle }}{{ end }}
+{{ $icon := "file" }}
+{{ $tone := "" }}
+{{ if eq $category "开发笔记" }}
+  {{ $icon = "code" }}
+  {{ $tone = "code" }}
+{{ else if eq $category "工具效率" }}
+  {{ $icon = "tool" }}
+  {{ $tone = "tool" }}
+{{ else if eq $category "写作随笔" }}
+  {{ $icon = "note" }}
+  {{ $tone = "note" }}
+{{ end }}
+<article class="post-card"{{ with $tone }} data-tone="{{ . }}"{{ end }}>
+  <span class="post-icon">{{ partial "icon.html" $icon }}</span>
+  <div class="post-copy">
+    <div class="post-kicker">
+      {{ range first 1 (.GetTerms "categories") }}
+        <a class="post-category" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    </div>
+    <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+    {{ with .Description | default (.Summary | plainify) }}<p>{{ . }}</p>{{ end }}
+  </div>
+</article>

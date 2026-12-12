@@ -1,0 +1,23 @@
+{{ define "head" }}
+  {{ with resources.Get "js/search.js" | minify | fingerprint }}
+    <script defer src="{{ .RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+{{ define "main" }}
+  <div class="shell inner-page search-page">
+    <header class="page-heading">
+      <p class="path-line"><a href="{{ .Site.Home.RelPermalink }}">~</a> / 搜索</p>
+      <h1>搜索文章</h1>
+    </header>
+    {{ $index := .Site.Home.OutputFormats.Get "JSON" }}
+    <form class="search-form" role="search" method="get" data-search-form data-index="{{ $index.RelPermalink }}" hidden>
+      <label class="sr-only" for="search-query">搜索词</label>
+      {{ partial "icon.html" "search" }}
+      <input id="search-query" name="q" type="search" maxlength="160" placeholder="输入标题、标签或正文关键词" autocomplete="off">
+      <button class="button button-primary" type="submit">搜索</button>
+    </form>
+    <noscript><p>搜索需要 JavaScript。也可以浏览<a href="{{ "posts/" | relURL }}">文章归档</a>。</p></noscript>
+    <p class="search-status muted" role="status" data-search-status></p>
+    <ul class="search-results post-list" data-search-results></ul>
+  </div>
+{{ end }}
