@@ -11,10 +11,10 @@ enableRobotsTXT = true
   terminalDirectory = '~/notes'
 
 [params.comments]
-  repo = ''
-  repoID = ''
-  category = ''
-  categoryID = ''
+  repo = 'hanyongyan/terminal-notes-blog'
+  repoID = 'R_kgDOWQpSuw'
+  category = 'Announcements'
+  categoryID = 'DIC_kwDOWQpSu84DNSf-'
 
 [outputs]
   home = ['HTML', 'RSS', 'JSON']

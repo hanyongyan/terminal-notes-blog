@@ -39,9 +39,9 @@ hugo new content posts/my-first-note.md
 
 ## 评论
 
-启用一个公开 GitHub 仓库的 Discussions，并仅为该仓库安装 [giscus GitHub App](https://github.com/apps/giscus)。可以复用博客仓库，也可以单独用一个公开评论仓库。
+评论已配置到 [本仓库的 Discussions](https://github.com/hanyongyan/terminal-notes-blog/discussions)，每篇文章通过路径关联到 `Announcements` 分类下的一条讨论。
 
-在 [giscus 配置页](https://giscus.app/zh-CN) 选择仓库、讨论分类和 `pathname` 映射，把生成的字段对应填入 `hugo.toml`。
+更换评论仓库时，在新的公开仓库启用 Discussions，并仅为该仓库安装 [giscus GitHub App](https://github.com/apps/giscus)。在 [giscus 配置页](https://giscus.app/zh-CN) 选择仓库、讨论分类和 `pathname` 映射，把生成的字段对应填入 `hugo.toml`。
 
 | giscus 字段 | `[params.comments]` 配置键 |
 | --- | --- |
